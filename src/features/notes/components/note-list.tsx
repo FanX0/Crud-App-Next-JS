@@ -1,0 +1,41 @@
+import { NoteItem } from "./note-item"
+import type { Note } from "../types"
+
+type NoteListProps = {
+  notes: Note[]
+  onEdit: (note: Note) => void
+  onDelete: (id: string) => void
+}
+
+export function NoteList({
+  notes,
+  onEdit,
+  onDelete,
+}: NoteListProps) {
+  if (notes.length === 0) {
+    return (
+      <section className="rounded-2xl border border-dashed border-gray-300 bg-white p-10 text-center">
+        <h2 className="text-xl font-semibold">
+          No notes yet
+        </h2>
+
+        <p className="mt-2 text-gray-600">
+          Create your first note using the form above.
+        </p>
+      </section>
+    )
+  }
+
+  return (
+    <section className="space-y-4">
+      {notes.map((note) => (
+        <NoteItem
+          key={note.id}
+          note={note}
+          onEdit={onEdit}
+          onDelete={onDelete}
+        />
+      ))}
+    </section>
+  )
+}
